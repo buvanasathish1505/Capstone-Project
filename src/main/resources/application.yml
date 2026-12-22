@@ -19,6 +19,11 @@ spring:
     serialization:
       write-dates-as-timestamps: false
     default-property-inclusion: non_null
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true   # demo UI is static content; never serve a stale cached copy
   ai:
     retry:
       max-attempts: 2               # bounded provider retries; agent adds its own repair/fallback
