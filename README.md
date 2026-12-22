@@ -42,6 +42,7 @@ Open `http://localhost:8080/` for the demo UI, or use the API below. Configurati
 | Setting | Default | Notes |
 |---------|---------|-------|
 | `capstone.processor-mode` | `llm` | `llm` or `rules`; can be overridden per request (`{"mode":"RULES"}`) |
+| `capstone.embedding.provider` | `ollama` | `ollama` = `nomic-embed-text` (768 dimensions, cosine similarity); `local` = deterministic hashing embeddings (512 dimensions) for offline rules mode. Dimensions are fixed per provider; never mix vectors across providers in one index. |
 | `capstone.retrieval.top-k` / `similarity-threshold` | 4 / 0.62 | 0.62 tuned for `nomic-embed-text` (relevant ≥ 0.65, off-topic ≤ 0.42); offline profile uses 0.30 |
 | `capstone.llm.max-attempts` / `on-failure` | 2 / `MANUAL_REVIEW` | Bounded repair retries, then safe fallback (`RULES` also supported) |
 | `capstone.rules.*` | see yml | Rule priorities and thresholds |

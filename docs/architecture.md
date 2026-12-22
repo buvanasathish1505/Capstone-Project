@@ -1,5 +1,7 @@
 # Architecture
 
+![Logical architecture](architecture.png)
+
 ```
  EXPERIENCE      REST API (FraudCaseController, KnowledgeController) + static demo UI (/)
                    | validated DTOs, stable ApiError contract
@@ -62,3 +64,15 @@ deterministic and offline.
   (intake)` signals and never treated as verified evidence.
 - **Tools:** transaction status/authentication, risk signals, device/geo, merchant profile, prior disputes, SLA.
 - **RAG:** policy chunks with chunk ID, section, version and score.
+
+## Embeddings
+`nomic-embed-text` via Ollama (768 dimensions, cosine similarity) for LLM mode; deterministic local hashing
+embeddings (512 dimensions, `capstone.embedding.local-dimensions`) for the offline profile. Vector dimensions are
+fixed per provider - an index built with one provider is never searched with the other.
+
+## State machine vs the specification table
+The specification's table is a minimum. This implementation adds audited transitions needed for real operation:
+`INCOMPLETE -> UNDER_REVIEW` (reviewer may still adjudicate an incomplete case), `READY_FOR_REVIEW -> ENRICHING`
+(re-run analysis), `UNDER_REVIEW -> INCOMPLETE/CLOSED` (reviewer request/close dispositions) and
+`CLOSED -> UNDER_REVIEW` (audited reopen, mirroring RESOLVED). Every transition emits a `STATE_CHANGED` audit event;
+reopens emit `CASE_REOPENED` with the reviewer identity and reason.
