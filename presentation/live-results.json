@@ -57,19 +57,31 @@
    "cdp-031, cdp-032, mbd-021"
   ]
  ],
- "note": "7/7 schema-valid on first attempt, no fallback, about 60 s per case on CPU. The model chose 2-5 optional tools per case (invokedBy=MODEL). Rules mode on T01 gives the same route (R-003, confidence 0.85). Off-topic policy search returns 0 chunks, forbidden action URLs return 404, and the audit chain is valid.",
+ "note": "7/7 schema-valid on first attempt, no fallback, about 60 s per case on CPU. The model chose 2-5 optional tools per case (invokedBy=MODEL). The walkthrough case CASE-2026-ADC105CB ran end-to-end: intake -> analysis -> chat -> human override -> RESOLVED, all hash-chained in the audit trail. Rules mode on T01 gives the same route (R-003, confidence 0.85). Off-topic policy search returns 0 chunks, forbidden action URLs return 404.",
  "screenshots": [
   [
-   "UI: recommendation and citations (LLM mode)",
+   "UI: case intake - validated, masked, synthetic only",
+   "../docs/screenshots/intake.png"
+  ],
+  [
+   "UI: policy search (RAG) with scores and metadata",
+   "../docs/screenshots/rag-search.png"
+  ],
+  [
+   "UI: advisory recommendation and citations (LLM mode)",
    "../docs/screenshots/recommendation.png"
   ],
   [
-   "UI: plan, tool calls and evidence signals",
+   "UI: plan, orchestrator + model tool calls, evidence, retrieval",
    "../docs/screenshots/trace.png"
   ],
   [
-   "UI: case-scoped chat and human review",
-   "../docs/screenshots/chat-review.png"
+   "UI: case-scoped chat remembers within the case only",
+   "../docs/screenshots/chat.png"
+  ],
+  [
+   "UI: human review override - original preserved",
+   "../docs/screenshots/review.png"
   ],
   [
    "UI: append-only, hash-chained audit trail",
