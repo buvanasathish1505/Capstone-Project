@@ -1,0 +1,11 @@
+{
+  "channel": "MOBILE_APP",
+  "customerRef": "CUST-2D8E",
+  "accountAgeBand": "OVER_2_YEARS",
+  "statement": "I was charged twice for the same grocery order a few minutes apart.",
+  "transactions": [
+    {"transactionId": "TXN-311", "amount": 54.20, "currency": "GBP", "merchant": "MRC-GROC-07", "channel": "POS", "status": "POSTED"},
+    {"transactionId": "TXN-312", "amount": 54.20, "currency": "GBP", "merchant": "MRC-GROC-07", "channel": "POS", "status": "POSTED"}
+  ],
+  "claim": {"recognisesMerchant": true, "cardPossession": true, "claimedIssue": "DUPLICATE_CHARGE", "consentToInvestigate": true}
+}

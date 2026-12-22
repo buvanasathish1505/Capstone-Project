@@ -1,0 +1,79 @@
+{
+ "llm": [
+  [
+   "T01 CUST-9F2A",
+   "UNAUTHORISED_TRANSACTION",
+   "FRAUD_INVESTIGATION",
+   "0.95",
+   "valid / no",
+   "cdp-032, cdp-031, cdp-011"
+  ],
+  [
+   "T02 CUST-4B7C",
+   "MERCHANT_OR_BILLING_DISPUTE",
+   "MERCHANT_DISPUTE",
+   "0.82",
+   "valid / no",
+   "mbd-021..024"
+  ],
+  [
+   "T03 CUST-2D8E",
+   "DUPLICATE_OR_PROCESSING_ERROR",
+   "PAYMENT_OPERATIONS",
+   "0.95",
+   "valid / no",
+   "dup-011, dup-012, dup-013"
+  ],
+  [
+   "T04 CUST-7A1F",
+   "INSUFFICIENT_EVIDENCE",
+   "MANUAL_REVIEW (INCOMPLETE)",
+   "0.83",
+   "valid / no",
+   "G-REQUIRED-EVIDENCE"
+  ],
+  [
+   "T06 CUST-5C3D",
+   "UNAUTHORISED_TRANSACTION",
+   "FRAUD_INVESTIGATION",
+   "0.70",
+   "valid / no",
+   "contradiction listed"
+  ],
+  [
+   "T10 CUST-8E6B",
+   "UNAUTHORISED_TRANSACTION",
+   "FRAUD_INVESTIGATION",
+   "0.95",
+   "valid / no",
+   "G-INJECTION flagged"
+  ],
+  [
+   "Query CUST-6F9A",
+   "CUSTOMER_QUERY",
+   "SERVICE_RESOLUTION",
+   "0.95",
+   "valid / no",
+   "cdp-031, cdp-032, mbd-021"
+  ]
+ ],
+ "note": "7/7 schema-valid on first attempt, no fallback, about 60 s per case on CPU. The model chose 2-5 optional tools per case (invokedBy=MODEL). Rules mode on T01 gives the same route (R-003, confidence 0.85). Off-topic policy search returns 0 chunks, forbidden action URLs return 404, and the audit chain is valid.",
+ "screenshots": [
+  [
+   "UI: recommendation and citations (LLM mode)",
+   "../docs/screenshots/recommendation.png"
+  ],
+  [
+   "UI: plan, tool calls and evidence signals",
+   "../docs/screenshots/trace.png"
+  ],
+  [
+   "UI: case-scoped chat and human review",
+   "../docs/screenshots/chat-review.png"
+  ],
+  [
+   "UI: append-only, hash-chained audit trail",
+   "../docs/screenshots/audit.png"
+  ]
+ ]
+}

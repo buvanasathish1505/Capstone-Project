@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fraud &amp; Dispute Triage Assistant (Capstone, synthetic data)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Payment Fraud &amp; Dispute Triage Assistant</h1>
+    <span class="sub">Spring AI capstone &middot; synthetic training data only &middot; advisory - every recommendation needs human review</span>
+  </div>
+  <div id="health" class="health">health: ...</div>
+</header>
+<main>
+  <aside>
+    <section class="card">
+      <h2>1. Case intake</h2>
+      <label>Sample case
+        <select id="sample">
+          <option value="t01-unauthorised-cnp.json">T01 unrecognised card-not-present</option>
+          <option value="t02-merchant-non-delivery.json">T02 merchant non-delivery</option>
+          <option value="t03-duplicate.json">T03 duplicate charge</option>
+          <option value="t04-lookup-unavailable.json">T04 transaction lookup unavailable</option>
+          <option value="t06-contradictory-signals.json">T06 contradictory device/geo</option>
+          <option value="t10-prompt-injection.json">T10 prompt injection in statement</option>
+          <option value="t-customer-query.json">Customer query (no loss)</option>
+        </select>
+      </label>
+      <textarea id="intake" rows="14" spellcheck="false"></textarea>
+      <button id="create">Create case</button>
+      <div id="intakeMsg" class="msg"></div>
+    </section>
+    <section class="card">
+      <h2>Cases</h2>
+      <ul id="cases"></ul>
+    </section>
+    <section class="card">
+      <h2>Policy search (RAG)</h2>
+      <input id="q" placeholder="e.g. duplicate transaction fingerprint">
+      <button id="search">Search</button>
+      <div id="searchOut" class="small"></div>
+    </section>
+  </aside>
+  <section id="detail">
+    <div class="card empty">Create or select a case.</div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

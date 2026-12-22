@@ -1,0 +1,48 @@
+{
+  "_comment": "Synthetic, training-only scenario fixtures. Unlisted references are derived from SHA-256(seed|namespace|ref).",
+  "transactions": {
+    "TXN-801": { "timestamp": "2026-12-14T02:14:00Z", "authentication": "NOT_AVAILABLE" },
+    "TXN-802": { "timestamp": "2026-12-14T02:31:00Z", "authentication": "NOT_AVAILABLE" },
+    "TXN-611": { "timestamp": "2026-11-20T15:05:00Z", "authentication": "THREE_DS_PASSED" },
+    "TXN-311": { "timestamp": "2026-12-10T14:21:10Z", "authentication": "CHIP_AND_PIN" },
+    "TXN-312": { "timestamp": "2026-12-10T14:22:05Z", "authentication": "CHIP_AND_PIN" },
+    "TXN-404": { "found": false },
+    "TXN-955": { "timestamp": "2026-12-16T21:40:00Z", "authentication": "THREE_DS_PASSED" },
+    "TXN-720": { "timestamp": "2026-12-12T09:12:00Z", "authentication": "CONTACTLESS_NO_CVM" },
+    "TXN-660": { "timestamp": "2026-12-15T11:02:00Z", "authentication": "THREE_DS_NOT_ATTEMPTED" }
+  },
+  "customers": {
+    "CUST-9F2A": { "accountAgeBand": "OVER_2_YEARS", "signals": [ { "code": "UNUSUAL_ECOMMERCE_VELOCITY", "severity": "HIGH" } ] },
+    "CUST-4B7C": { "accountAgeBand": "OVER_2_YEARS", "signals": [] },
+    "CUST-2D8E": { "accountAgeBand": "SIX_TO_24_MONTHS", "signals": [] },
+    "CUST-7A1F": { "accountAgeBand": "OVER_2_YEARS", "signals": [] },
+    "CUST-5C3D": { "accountAgeBand": "OVER_2_YEARS", "signals": [ { "code": "SPENDING_PATTERN_SHIFT", "severity": "MEDIUM" } ] },
+    "CUST-8E6B": { "accountAgeBand": "UNDER_6_MONTHS", "signals": [] },
+    "CUST-6F9A": { "accountAgeBand": "SIX_TO_24_MONTHS", "signals": [ { "code": "RECENT_CREDENTIAL_RESET", "severity": "HIGH" } ] }
+  },
+  "devices": {
+    "CUST-9F2A": { "newDevice": true, "knownDeviceAgeDays": 0, "geoDistanceKm": 7350, "impossibleTravel": true, "confidence": 0.91 },
+    "CUST-4B7C": { "newDevice": false, "knownDeviceAgeDays": 640, "geoDistanceKm": 3, "impossibleTravel": false, "confidence": 0.95 },
+    "CUST-2D8E": { "newDevice": false, "knownDeviceAgeDays": 300, "geoDistanceKm": 1, "impossibleTravel": false, "confidence": 0.93 },
+    "CUST-7A1F": { "newDevice": false, "knownDeviceAgeDays": 410, "geoDistanceKm": 12, "impossibleTravel": false, "confidence": 0.88 },
+    "CUST-5C3D": { "newDevice": false, "knownDeviceAgeDays": 820, "geoDistanceKm": 6100, "impossibleTravel": true, "confidence": 0.62 },
+    "CUST-8E6B": { "newDevice": false, "knownDeviceAgeDays": 90, "geoDistanceKm": 2, "impossibleTravel": false, "confidence": 0.9 },
+    "CUST-6F9A": { "newDevice": true, "knownDeviceAgeDays": 0, "geoDistanceKm": 5200, "impossibleTravel": true, "confidence": 0.87 }
+  },
+  "merchants": {
+    "MRC-STREAM-14": { "category": "DIGITAL_STREAMING", "disputeRateBand": "HIGH", "riskFlags": [ "RECENTLY_ONBOARDED", "HIGH_CNP_DISPUTE_RATE" ] },
+    "MRC-FURN-22": { "category": "HOME_FURNISHING", "disputeRateBand": "MEDIUM", "riskFlags": [ "DELIVERY_COMPLAINTS_TREND" ] },
+    "MRC-GROC-07": { "category": "GROCERY", "disputeRateBand": "LOW", "riskFlags": [ "TERMINAL_RETRY_INCIDENT_REPORTED" ] },
+    "MRC-ELEC-31": { "category": "ELECTRONICS", "disputeRateBand": "MEDIUM", "riskFlags": [] },
+    "MRC-TRVL-09": { "category": "TRAVEL", "disputeRateBand": "MEDIUM", "riskFlags": [] },
+    "MRC-CAFE-03": { "category": "FOOD_AND_BEVERAGE", "disputeRateBand": "LOW", "riskFlags": [] },
+    "MRC-GAME-55": { "category": "DIGITAL_GAMING", "disputeRateBand": "HIGH", "riskFlags": [ "HIGH_CNP_DISPUTE_RATE" ] }
+  },
+  "priorDisputes": {
+    "CUST-9F2A": { "last90Days": 0, "last365Days": 0, "outcomes": {} },
+    "CUST-4B7C": { "last90Days": 0, "last365Days": 1, "outcomes": { "RESOLVED_MERCHANT_REFUND": 1 } },
+    "CUST-2D8E": { "last90Days": 0, "last365Days": 0, "outcomes": {} },
+    "CUST-5C3D": { "last90Days": 1, "last365Days": 2, "outcomes": { "RESOLVED_CUSTOMER_FAVOUR": 1, "WITHDRAWN": 1 } },
+    "CUST-6F9A": { "last90Days": 2, "last365Days": 3, "outcomes": { "RESOLVED_CUSTOMER_FAVOUR": 2, "DECLINED_INSUFFICIENT_EVIDENCE": 1 } }
+  }
+}

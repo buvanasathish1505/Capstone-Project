@@ -1,0 +1,119 @@
+spring:
+  application:
+    name: fraud-dispute-agent
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/fraudcase;AUTO_SERVER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: ${MODEL_READ_TIMEOUT:180s}   # bounded model latency; failures fall back safely
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  ai:
+    retry:
+      max-attempts: 2               # bounded provider retries; agent adds its own repair/fallback
+      backoff:
+        initial-interval: 1s
+    model:
+      chat: ollama
+      embedding: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      init:
+        pull-model-strategy: never
+      chat:
+        options:
+          model: ${OLLAMA_CHAT_MODEL:qwen2.5:3b}
+          temperature: 0.0
+          num-ctx: 8192
+          num-predict: 600
+      embedding:
+        options:
+          model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+capstone:
+  processor-mode: ${PROCESSOR_MODE:llm}   # llm | rules
+  human-review-required: true             # cannot be disabled (startup check)
+  retrieval:
+    top-k: 4
+    similarity-threshold: ${RETRIEVAL_THRESHOLD:0.62}
+  tools:
+    deterministic-seed: training-v1
+    timeout-ms: 2000
+    max-model-tool-calls: 8
+  safety:
+    allow-financial-actions: false        # out of scope; startup fails if true
+    allow-customer-contact: false         # out of scope; startup fails if true
+  rules:
+    high-severity-min-signals: 2
+    high-severity-min-distinct-sources: 2
+    contradiction-confidence-penalty: 0.25
+    contradiction-manual-review-below: 0.5
+    priorities:
+      R-001-MISSING-REQUIRED-EVIDENCE: 10
+      R-002-DUPLICATE-FINGERPRINT: 20
+      R-003-MULTI-SOURCE-HIGH-SEVERITY: 30
+      R-004-RECOGNISED-MERCHANT-FULFILMENT: 40
+      R-005-CUSTOMER-QUERY: 50
+      R-006-NO-POLICY-ABOVE-THRESHOLD: 60
+      R-007-UNRECOGNISED-SINGLE-SOURCE: 70
+      R-008-CONTRADICTORY-EVIDENCE: 80
+  sla:
+    base-hours:
+      FRAUD_INVESTIGATION: 24
+      MERCHANT_DISPUTE: 72
+      PAYMENT_OPERATIONS: 48
+      SERVICE_RESOLUTION: 96
+      MANUAL_REVIEW: 48
+    high-risk-factor: 0.5
+  llm:
+    max-attempts: 2
+    on-failure: MANUAL_REVIEW             # MANUAL_REVIEW | RULES
+    store-raw-response: false
+    prompt-version: fraud-triage-v1
+  memory:
+    max-messages: 20
+    retention-days: 30
+  embedding:
+    provider: ${EMBEDDING_PROVIDER:ollama}  # ollama | local (offline hashing embeddings)
+    local-dimensions: 512
+  knowledge:
+    approved-locations:
+      - classpath:knowledge/*.md
+    ingest-on-startup: true
+    intent-queries:
+      UNAUTHORISED_TRANSACTION: unrecognised card-not-present transaction customer denies, new device and geo anomaly, fraud escalation
+      MERCHANT_OR_BILLING_DISPUTE: merchant recognised, goods not received or cancelled subscription still charged, merchant dispute
+      DUPLICATE_OR_PROCESSING_ERROR: duplicate transaction fingerprint same merchant amount and time, payment operations
+      CUSTOMER_QUERY: customer asks for an explanation of a transaction, no loss claimed, service resolution
+      INSUFFICIENT_EVIDENCE: missing or unavailable evidence, transaction lookup failed, manual review
+      COMMON: evidence checklist and human review before routing
+
+logging:
+  level:
+    org.springframework.ai: WARN

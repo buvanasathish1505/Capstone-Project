@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:test-${random.uuid};DB_CLOSE_DELAY=-1
+  ai:
+    ollama:
+      base-url: http://127.0.0.1:1   # unreachable on purpose: tests never call a live model
+capstone:
+  processor-mode: rules
+  embedding:
+    provider: local
+  retrieval:
+    similarity-threshold: 0.30
+  tools:
+    timeout-ms: 1500

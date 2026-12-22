@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#1d2733;font-size:14px}
+header{display:flex;justify-content:space-between;align-items:center;background:#0b2a4a;color:#fff;padding:12px 20px}
+header h1{font-size:20px;margin:0}.sub{font-size:12px;opacity:.8}.health{font-size:12px;background:#163e66;padding:6px 10px;border-radius:6px}
+main{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px}
+.card{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:15px;margin:0 0 8px;color:#0b2a4a}h3{font-size:13px;margin:10px 0 6px;color:#0b2a4a}
+textarea,input,select{width:100%;font-family:ui-monospace,monospace;font-size:12px;padding:6px;border:1px solid #c8d1dc;border-radius:4px;margin:4px 0}
+button{background:#0f5fa8;color:#fff;border:0;border-radius:4px;padding:7px 12px;cursor:pointer;margin:4px 4px 4px 0}
+button:disabled{background:#9aa7b4;cursor:not-allowed}button.secondary{background:#4b5b6b}
+ul{list-style:none;padding:0;margin:0}li{padding:5px 6px;border-bottom:1px solid #eef1f4;cursor:pointer}li:hover{background:#eef5fc}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #eef1f4;vertical-align:top}th{background:#f6f8fa}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#e4e9ef;margin-right:4px}
+.HIGH{background:#fde2e1;color:#a4161a}.MEDIUM{background:#fff1d6;color:#8a5a00}.LOW{background:#e3f4e8;color:#1e6b34}
+.ok{color:#1e6b34}.bad{color:#a4161a}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rec{border-left:5px solid #0f5fa8}.blocked button{background:#c9ced4;color:#55606b}
+.msg{font-size:12px;color:#a4161a;white-space:pre-wrap}.small{font-size:12px}.mono{font-family:ui-monospace,monospace;font-size:11px}
+.chat{max-height:260px;overflow:auto;background:#f8fafc;padding:6px;border-radius:4px}.u{color:#0b2a4a;font-weight:600}.a{margin:2px 0 8px 10px}
+.empty{color:#6b7785}.spinner{color:#0f5fa8;font-weight:600}

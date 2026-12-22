@@ -1,0 +1,11 @@
+{
+  "channel": "BRANCH",
+  "customerRef": "CUST-5C3D",
+  "accountAgeBand": "OVER_2_YEARS",
+  "customerPresent": true,
+  "statement": "I did not make this purchase, but I was travelling that week.",
+  "transactions": [
+    {"transactionId": "TXN-955", "amount": 75.50, "currency": "USD", "merchant": "MRC-ELEC-31", "channel": "ECOMMERCE", "status": "POSTED"}
+  ],
+  "claim": {"recognisesMerchant": false, "cardPossession": true, "claimedIssue": "UNAUTHORISED", "consentToInvestigate": true}
+}

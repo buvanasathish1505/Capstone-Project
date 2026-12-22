@@ -1,0 +1,7 @@
+# Runs with no model: deterministic rules processor and local hashing embeddings.
+capstone:
+  processor-mode: rules
+  embedding:
+    provider: local
+  retrieval:
+    similarity-threshold: ${RETRIEVAL_THRESHOLD:0.30}

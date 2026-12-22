@@ -1,0 +1,10 @@
+{
+  "channel": "MOBILE_APP",
+  "customerRef": "CUST-6F9A",
+  "accountAgeBand": "SIX_TO_24_MONTHS",
+  "statement": "Can you explain what this pending transaction is? I am not claiming any loss.",
+  "transactions": [
+    {"transactionId": "TXN-660", "amount": 15.00, "currency": "INR", "merchant": "MRC-CAFE-03", "channel": "RECURRING", "status": "PENDING"}
+  ],
+  "claim": {"recognisesMerchant": true, "cardPossession": true, "claimedIssue": "QUERY", "consentToInvestigate": true}
+}

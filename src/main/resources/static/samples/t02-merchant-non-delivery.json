@@ -1,0 +1,10 @@
+{
+  "channel": "ONLINE_BANKING",
+  "customerRef": "CUST-4B7C",
+  "accountAgeBand": "SIX_TO_24_MONTHS",
+  "statement": "I ordered a sofa from this shop three weeks ago and it never arrived. The merchant does not answer my emails.",
+  "transactions": [
+    {"transactionId": "TXN-611", "amount": 120.00, "currency": "EUR", "merchant": "MRC-FURN-22", "channel": "ECOMMERCE", "status": "POSTED"}
+  ],
+  "claim": {"recognisesMerchant": true, "cardPossession": true, "claimedIssue": "NOT_RECEIVED", "contactOutcome": "CUSTOMER_ON_CALL", "consentToInvestigate": true}
+}

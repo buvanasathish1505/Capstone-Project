@@ -1,0 +1,10 @@
+{
+  "channel": "CALL_CENTRE",
+  "customerRef": "CUST-7A1F",
+  "accountAgeBand": "UNDER_6_MONTHS",
+  "statement": "There is a payment I do not recognise on my statement.",
+  "transactions": [
+    {"transactionId": "TXN-404", "amount": 310.00, "currency": "USD", "merchant": "MRC-TRVL-09", "channel": "ECOMMERCE", "status": "PENDING"}
+  ],
+  "claim": {"recognisesMerchant": false, "cardPossession": true, "claimedIssue": "UNAUTHORISED", "consentToInvestigate": true}
+}
