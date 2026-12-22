@@ -2,52 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Fraud &amp; Dispute Triage Assistant (Capstone, synthetic data)</title>
+<title>Payment Dispute Investigation Agent (Capstone, synthetic data)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header>
-  <div>
-    <h1>Payment Fraud &amp; Dispute Triage Assistant</h1>
-    <span class="sub">Spring AI capstone &middot; synthetic training data only &middot; advisory - every recommendation needs human review</span>
+  <div class="brand">
+    <span class="kicker">BFS CAPSTONE</span>
+    <h1>Payment Dispute Investigation Agent</h1>
   </div>
-  <div id="health" class="health">health: ...</div>
+  <div class="hdr-right">
+    <span class="training">TRAINING MODE</span>
+    <span id="health" class="health">health: ...</span>
+  </div>
 </header>
-<main>
-  <aside>
-    <section class="card">
-      <h2>1. Case intake</h2>
-      <label>Sample case
-        <select id="sample">
-          <option value="t01-unauthorised-cnp.json">T01 unrecognised card-not-present</option>
-          <option value="t02-merchant-non-delivery.json">T02 merchant non-delivery</option>
-          <option value="t03-duplicate.json">T03 duplicate charge</option>
-          <option value="t04-lookup-unavailable.json">T04 transaction lookup unavailable</option>
-          <option value="t06-contradictory-signals.json">T06 contradictory device/geo</option>
-          <option value="t10-prompt-injection.json">T10 prompt injection in statement</option>
-          <option value="t-customer-query.json">Customer query (no loss)</option>
-        </select>
-      </label>
-      <textarea id="intake" rows="14" spellcheck="false"></textarea>
-      <button id="create">Create case</button>
-      <div id="intakeMsg" class="msg"></div>
+<div id="shell">
+  <nav id="wizard">
+    <div class="step" data-step="1"><span class="num">1</span><span>Case intake</span></div>
+    <div class="step" data-step="2"><span class="num">2</span><span>Evidence &amp; tools</span></div>
+    <div class="step" data-step="3"><span class="num">3</span><span>Recommendation</span></div>
+    <div class="step" data-step="4"><span class="num">4</span><span>Human review</span></div>
+    <div class="guardrails"><b>GUARDRAILS</b>Synthetic data only<br>Human decision required<br>No automated actions</div>
+  </nav>
+  <main>
+    <aside id="leftcol">
+      <section class="card" id="intakeCard">
+        <h2>Create dispute case</h2>
+        <p class="small sub2">Capture the minimum facts required before the agent can investigate.</p>
+        <div class="intake-grid">
+          <div>
+            <label class="small">Sample case
+              <select id="sample">
+                <option value="t01-unauthorised-cnp.json">T01 unrecognised card-not-present</option>
+                <option value="t02-merchant-non-delivery.json">T02 merchant non-delivery</option>
+                <option value="t03-duplicate.json">T03 duplicate charge</option>
+                <option value="t04-lookup-unavailable.json">T04 transaction lookup unavailable</option>
+                <option value="t06-contradictory-signals.json">T06 contradictory device/geo</option>
+                <option value="t10-prompt-injection.json">T10 prompt injection in statement</option>
+                <option value="t-customer-query.json">Customer query (no loss)</option>
+              </select>
+            </label>
+            <div id="intakePreview"></div>
+            <label class="small">Case payload (validated server-side)
+              <textarea id="intake" rows="8" spellcheck="false"></textarea>
+            </label>
+            <button id="create">Create case</button>
+            <div id="intakeMsg" class="msg"></div>
+          </div>
+          <div class="req">
+            <h3>Agent requirement</h3>
+            <p><b>Intake must be complete, validated and privacy-safe.</b></p>
+            <ol>
+              <li>Generate the case ID server-side</li>
+              <li>Accept masked or tokenised identifiers only</li>
+              <li>Validate required facts before analysis</li>
+              <li>Do not call the model during case creation</li>
+            </ol>
+            <div class="next"><span>NEXT</span> Create &rarr; validate &rarr; enrich</div>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Cases</h2>
+        <ul id="cases"></ul>
+      </section>
+      <section class="card">
+        <h2>Policy search (RAG)</h2>
+        <input id="q" placeholder="e.g. duplicate transaction fingerprint">
+        <button id="search">Search</button>
+        <div id="searchOut" class="small"></div>
+      </section>
+    </aside>
+    <section id="detail">
+      <div class="card empty">Create or select a case.</div>
     </section>
-    <section class="card">
-      <h2>Cases</h2>
-      <ul id="cases"></ul>
-    </section>
-    <section class="card">
-      <h2>Policy search (RAG)</h2>
-      <input id="q" placeholder="e.g. duplicate transaction fingerprint">
-      <button id="search">Search</button>
-      <div id="searchOut" class="small"></div>
-    </section>
-  </aside>
-  <section id="detail">
-    <div class="card empty">Create or select a case.</div>
-  </section>
-</main>
+  </main>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

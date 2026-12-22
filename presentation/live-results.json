@@ -57,22 +57,22 @@
    "cdp-031, cdp-032, mbd-021"
   ]
  ],
- "note": "7/7 schema-valid on first attempt, no fallback, about 60 s per case on CPU. The model chose 2-5 optional tools per case (invokedBy=MODEL). The walkthrough case CASE-2026-ADC105CB ran end-to-end: intake -> analysis -> chat -> human override -> RESOLVED, all hash-chained in the audit trail. Rules mode on T01 gives the same route (R-003, confidence 0.85). Off-topic policy search returns 0 chunks, forbidden action URLs return 404.",
+ "note": "7/7 schema-valid on first attempt, no fallback, about 60 s per case on CPU. The model chose 2-5 optional tools per case (invokedBy=MODEL). The walkthrough case ran end-to-end: intake -> analysis -> chat -> human override -> RESOLVED, all hash-chained in the audit trail. Rules mode on T01 gives the same route (R-003, confidence 0.85). Off-topic policy search returns 0 chunks, forbidden action URLs return 404.",
  "screenshots": [
   [
-   "UI: case intake - validated, masked, synthetic only",
+   "UI mirrors Figure 1: case intake, validation and privacy boundary",
    "../docs/screenshots/intake.png"
   ],
   [
-   "UI: policy search (RAG) with scores and metadata",
-   "../docs/screenshots/rag-search.png"
+   "UI mirrors Figure 2: plan-act-observe, evidence, policy retrieval",
+   "../docs/screenshots/analysis-grid.png"
   ],
   [
-   "UI: advisory recommendation and citations (LLM mode)",
+   "UI: advisory recommendation, citations and provenance (LLM mode)",
    "../docs/screenshots/recommendation.png"
   ],
   [
-   "UI: plan, orchestrator + model tool calls, evidence, retrieval",
+   "UI: orchestrator + model tool calls, evidence, retrieved chunks",
    "../docs/screenshots/trace.png"
   ],
   [
@@ -80,12 +80,20 @@
    "../docs/screenshots/chat.png"
   ],
   [
-   "UI: human review override - original preserved",
+   "UI mirrors Figure 3: human review, disposition radios, override kept",
    "../docs/screenshots/review.png"
+  ],
+  [
+   "UI: blocked automatic actions strip (never available)",
+   "../docs/screenshots/blocked.png"
   ],
   [
    "UI: append-only, hash-chained audit trail",
    "../docs/screenshots/audit.png"
+  ],
+  [
+   "UI: policy search (RAG) with scores and metadata",
+   "../docs/screenshots/rag-search.png"
   ]
  ]
 }
