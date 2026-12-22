@@ -15,7 +15,7 @@ header h1{font-size:20px;margin:0;font-weight:600}
 #wizard .step.done .num{background:#2f7d4f;color:#fff}
 #wizard .guardrails{margin-top:auto;padding:16px 18px;font-size:11px;line-height:1.6;color:#8fa9c2;border-top:1px solid #1d3d5c}
 #wizard .guardrails b{display:block;color:#cfe0ef;letter-spacing:1px;font-size:10px;margin-bottom:4px}
-main{display:grid;grid-template-columns:430px 1fr;gap:16px;padding:16px}
+main{padding:16px 20px}
 .card{background:#fff;border-radius:8px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(11,42,74,.12)}
 h2{font-size:16px;margin:0 0 8px;color:#0a1c30;font-weight:650}
 h3{font-size:11px;margin:12px 0 6px;color:#47648a;letter-spacing:1px;text-transform:uppercase;font-weight:700}
@@ -36,18 +36,31 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;p
 .empty{color:#6b7785}.spinner{color:#0f5fa8;font-weight:600}
 
 /* intake card - mirrors Figure 1 */
-.intake-grid{display:grid;grid-template-columns:1fr 190px;gap:14px}
-.req{background:#f2f7fc;border:1px solid #d5e2ee;border-radius:6px;padding:10px 12px}
-.req h3{margin-top:0}
-.req ol{margin:8px 0;padding-left:18px;font-size:12px}
-.req li{padding:3px 0;border:0;cursor:default}
+#intakeCard h2{font-size:22px}
+.intake-grid{display:grid;grid-template-columns:1fr 330px;gap:18px}
+.intake-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.intake-actions .msg{margin-right:auto}
+.details-label{color:#5c6f82;font-size:11px;margin:2px 0 4px}
+details.payload{margin:8px 0;font-size:12px;color:#47648a}
+details.payload summary{cursor:pointer}
+.req{background:#f2f7fc;border:1px solid #d5e2ee;border-radius:6px;padding:14px 16px;align-self:start}
+.req h3{margin-top:0;color:#2f6db3}
+.req p b{font-size:15px;color:#0a1c30}
+.req ol{margin:10px 0;padding-left:0;list-style:none;counter-reset:req;font-size:12px}
+.req li{padding:5px 0;border:0;cursor:default;counter-increment:req;display:flex;gap:10px;align-items:flex-start}
 .req li:hover{background:none}
-.req .next{margin-top:10px;background:#fdf3e0;border:1px solid #eed9a8;border-radius:4px;padding:6px 8px;font-size:11px;font-weight:600;color:#8a5a00}
+.req li::before{content:counter(req);width:20px;height:20px;border-radius:50%;background:#1d6fb8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
+.req .next{margin-top:12px;background:#fdf3e0;border:1px solid #eed9a8;border-radius:4px;padding:8px 10px;font-size:12px;font-weight:600;color:#8a5a00}
 .req .next span{background:#8a5a00;color:#fff;padding:1px 6px;border-radius:3px;margin-right:6px;font-size:10px}
-.pv{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin:8px 0}
-.pv .k{color:#5c6f82;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-.pv .v{background:#f6f8fa;border:1px solid #e3e9ef;border-radius:4px;padding:4px 6px;font-family:ui-monospace,monospace;font-size:11px}
-.pv .posted{color:#1e6b34;font-weight:700}
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin:8px 0}
+.pv .k{color:#5c6f82;font-size:11px;margin-bottom:3px}
+.pv .v{background:#fff;border:1px solid #d5dde6;border-radius:4px;padding:9px 10px;font-family:ui-monospace,monospace;font-size:12px}
+.posted{color:#1e6b34;font-weight:700;background:#e3f4e8;border-radius:3px;padding:1px 6px}
+.tx-row{display:flex;gap:0;border:1px solid #d5dde6;border-radius:5px;margin:6px 0;background:#fff}
+.tx-row .v{padding:10px 14px;font-family:ui-monospace,monospace;font-size:12px;border-right:1px solid #eef1f4}
+.tx-row .v:last-child{border-right:0}
+.tx-row .v:first-child{font-weight:700}
+.statement-box{border:1px solid #d5dde6;border-radius:5px;padding:12px 14px;font-style:italic;color:#33475c;background:#fff;margin:6px 0;font-size:13px}
 
 /* reviewer control banner - mirrors Figure 3 */
 .reviewer-control{display:flex;gap:12px;background:#fdf3e0;border:1px solid #eed9a8;border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#6b4e00}

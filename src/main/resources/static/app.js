@@ -27,19 +27,29 @@ function wizardStep(n) {
   });
 }
 
+function friendlyChannel(c) {
+  return {CALL_CENTRE: 'Call centre', ONLINE_BANKING: 'Online banking', MOBILE_APP: 'Mobile app',
+    BRANCH: 'Branch', ECOMMERCE: 'E-commerce', CARD_PRESENT: 'Card present'}[c] || String(c || '-').replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, x => x.toUpperCase());
+}
+function friendlyIssue(i) {
+  return {UNAUTHORISED: 'Unauthorised transaction', NOT_RECEIVED: 'Goods not received',
+    DUPLICATE_CHARGE: 'Duplicate charge', INCORRECT_AMOUNT: 'Incorrect amount', CANCELLED_STILL_CHARGED: 'Cancelled but charged',
+    QUERY: 'Customer query'}[i] || String(i || '-').replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, x => x.toUpperCase());
+}
+
 function intakePreview() {
   let d;
   try { d = JSON.parse($('#intake').value); } catch (e) { $('#intakePreview').innerHTML = ''; return; }
   const tx = (d.transactions || []).map(t =>
-    `<div class="v">${esc(t.transactionId)}</div><div class="v">${esc(t.currency)} ${esc(t.amount)}</div>` +
-    `<div class="v">${esc(t.merchant)}</div><div class="v"><span class="posted">${esc(t.status)}</span></div>`).join('');
+    `<div class="tx-row"><div class="v">${esc(t.transactionId)}</div><div class="v">${esc(t.currency)} ${esc(t.amount)}</div>` +
+    `<div class="v">${esc(t.merchant)}</div><div class="v"><span class="posted">${esc(t.status)}</span></div></div>`).join('');
   $('#intakePreview').innerHTML = `<h3>Case details</h3><div class="pv">
     <div><div class="k">Case ID</div><div class="v">Generated after save</div></div>
     <div><div class="k">Customer reference</div><div class="v">${esc(d.customerRef)} &middot; masked</div></div>
-    <div><div class="k">Reported channel</div><div class="v">${esc(d.channel)}</div></div>
-    <div><div class="k">Issue type</div><div class="v">${esc(d.claim?.claimedIssue ?? '-')}</div></div></div>
-    <h3>Transactions</h3><div class="pv" style="grid-template-columns:repeat(4,1fr)">${tx}</div>
-    <h3>Customer statement (untrusted data)</h3><div class="v" style="padding:6px">${esc(d.statement)}</div>`;
+    <div><div class="k">Reported channel</div><div class="v">${esc(friendlyChannel(d.channel))}</div></div>
+    <div><div class="k">Issue type</div><div class="v">${esc(friendlyIssue(d.claim?.claimedIssue))}</div></div></div>
+    <h3>Transactions</h3>${tx}
+    <div class="details-label">Customer statement</div><div class="statement-box">&ldquo;${esc(d.statement)}&rdquo;</div>`;
 }
 
 async function loadSample() {
